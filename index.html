@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Offline-ready school project website showcasing verified biographies, career statistics, milestones timeline, and an interactive quiz on 8 legendary Indian cricketers." />
+  <title>Icons of Indian Cricket — 8 Biographies School Project</title>
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --surface: #ffffff;
+      --surface-alt: #eef2f8;
+      --text: #122038;
+      --muted: #52627a;
+      --border: #d8e0ec;
+      --primary: #0f4c9c;
+      --primary-fg: #ffffff;
+      --accent: #d97706;
+      --success: #15803d;
+      --error: #b91c1c;
+      --c1: #0f4c9c;
+      --c2: #15803d;
+      --c3: #b45309;
+      --c4: #be185d;
+      --c5: #0e7490;
+      --c6: #c2410c;
+      --shadow: 0 10px 28px rgba(15, 34, 66, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c1424;
+      --surface: #131e33;
+      --surface-alt: #0f182a;
+      --text: #eef3fb;
+      --muted: #9fb0c9;
+      --border: #25344f;
+      --primary: #4b91f1;
+      --primary-fg: #081224;
+      --accent: #f59e0b;
+      --success: #4ade80;
+      --error: #f87171;
+      --c1: #60a5fa;
+      --c2: #4ade80;
+      --c3: #fbbf24;
+      --c4: #f472b6;
+      --c5: #22d3ee;
+      --c6: #fb923c;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    nav a, .icon-btn {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 7px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    nav a:hover, .icon-btn:hover {
+      color: var(--text);
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    .icon-btn {
+      color: var(--text);
+      background: var(--surface);
+      border-color: var(--border);
+      margin-left: 4px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 38px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+
+    .lead {
+      margin: 0 0 20px;
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-num {
+      font-size: 24px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .kpi-note {
+      grid-column: 1 / -1;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Sections */
+    section {
+      padding-top: 44px;
+      scroll-margin-top: 68px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(20px, 2.4vw, 26px);
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Filters */
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+
+    .chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .search-box {
+      position: relative;
+      width: 260px;
+      max-width: 100%;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    /* Grid */
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .player-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .player-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .card-banner {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-era {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .card-badge {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      margin-top: 2px;
+    }
+
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 82%, transparent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .card-meta {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .card-tagline {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .card-foot {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-sm {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+    }
+
+    /* Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chart-caption {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 14px 0 12px;
+    }
+
+    .chart-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .chart-row {
+      display: grid;
+      grid-template-columns: 150px 1fr 74px;
+      align-items: center;
+      gap: 12px;
+      font-size: 12.5px;
+    }
+
+    .chart-name {
+      text-align: left;
+      font-weight: 700;
+      color: var(--text);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chart-name:hover {
+      color: var(--primary);
+    }
+
+    .bar-track {
+      height: 20px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .chart-val {
+      text-align: right;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      border-left: 2px solid var(--border);
+      padding-left: 24px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -32px;
+      top: 18px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--surface);
+    }
+
+    .timeline-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .timeline-year {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timeline-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .timeline-desc {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Quiz */
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .progress-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      overflow: hidden;
+      margin: 16px 0 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.35s ease;
+    }
+
+    .quiz-q {
+      margin: 0 0 14px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+
+    .quiz-opt:disabled {
+      cursor: default;
+    }
+
+    .quiz-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .quiz-actions {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .quiz-done {
+      text-align: center;
+      padding: 18px 0;
+    }
+
+    .quiz-done-score {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer */
+    footer {
+      padding: 44px 0 60px;
+      scroll-margin-top: 68px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 24px;
+    }
+
+    dl {
+      margin: 10px 0 0;
+    }
+
+    .dl-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .dl-row:last-child {
+      border-bottom: none;
+    }
+
+    .dl-row dt {
+      color: var(--muted);
+    }
+
+    .dl-row dd {
+      margin: 0;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .source-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(8, 16, 30, 0.64);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-body {
+      padding: 22px 24px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .fact-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .fact-box span {
+      display: block;
+      color: var(--muted);
+    }
+
+    .fact-box strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 13px;
+    }
+
+    .subhead {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      padding: 0 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    th, td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    th:first-child, td:first-child {
+      text-align: left;
+      padding-left: 0;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+    }
+
+    .modal-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .modal-nav {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .empty-state {
+      padding: 36px 16px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: none;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .players-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .brand-sub {
+        display: none;
+      }
+      .players-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-box {
+        width: 100%;
+      }
+      .chart-row {
+        grid-template-columns: 112px 1fr 62px;
+        gap: 8px;
+      }
+      .quiz-options, .facts-grid, .two-col, .source-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      header nav, .filters-bar, #quiz-section, .modal-overlay {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">IND</span>
+        <div>
+          <div class="brand-title">Indian Cricket Legends</div>
+          <div class="brand-sub">School Project · 8 Biographies</div>
+        </div>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#biographies">Biographies</a>
+        <a href="#compare">Compare</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#quiz-section">Quiz</a>
+        <a href="#sources">Sources</a>
+        <button id="theme-btn" class="icon-btn" type="button" aria-label="Toggle color theme">Dark Mode</button>
+        <button id="print-btn" class="icon-btn" type="button">Print</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Physical Education &amp; Sports History Project · 1971–2026</div>
+        <h1>Eight Cricketers Who Defined Indian Cricket</h1>
+        <p class="lead">
+          From Sunil Gavaskar facing fearless fast bowlers in 1971 to Jasprit Bumrah delivering World Cup finals in 2024 and 2026, explore the stories, records, career statistics, and milestones of eight icons—including women’s cricket pioneer Mithali Raj.
+        </p>
+        <div class="btn-row">
+          <a href="#biographies" class="btn btn-primary">Explore 8 Biographies</a>
+          <a href="#quiz-section" class="btn">Take the 8-Question Quiz</a>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-num">8</div>
+          <div class="kpi-label">Iconic Legends Profiled</div>
+        </div>
+        <div>
+          <div class="kpi-num">6</div>
+          <div class="kpi-label">Senior World Cups Won by India</div>
+        </div>
+        <div>
+          <div class="kpi-num">55+</div>
+          <div class="kpi-label">Years of Cricket History</div>
+        </div>
+        <div>
+          <div class="kpi-num">Dec ’26</div>
+          <div class="kpi-label">Career Stats Updated</div>
+        </div>
+        <div class="kpi-note">
+          <span>Click any card for full biography &amp; stats</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--primary);flex-shrink:0;" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M8 5.2c2.5 2.3 2.5 11.3 0 13.6"></path>
+            <path d="M16 5.2c-2.5 2.3-2.5 11.3 0 13.6"></path>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="biographies">
+      <div class="section-head">
+        <div>
+          <h2>Player Biographies</h2>
+          <p class="section-sub">Arranged chronologically by international debut. Select any card to read the complete story and format-wise statistics.</p>
+        </div>
+        <span id="player-count" class="stat-label">Showing 8 of 8 players</span>
+      </div>
+
+      <div class="filters-bar">
+        <div id="filter-chips" class="chips" role="tablist" aria-label="Filter players">
+          <button type="button" class="chip active" data-filter="all">All (8)</button>
+          <button type="button" class="chip" data-filter="batter">Batters</button>
+          <button type="button" class="chip" data-filter="captain">World Cup Captains</button>
+          <button type="button" class="chip" data-filter="bowling">All-Rounder &amp; Pace</button>
+          <button type="button" class="chip" data-filter="womens">Women’s Cricket</button>
+        </div>
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input id="search-input" type="search" placeholder="Search name, city, or nickname..." aria-label="Search cricketers" />
+        </div>
+      </div>
+
+      <div id="players-grid" class="players-grid"></div>
+      <div id="empty-state" class="empty-state">
+        <p style="margin:0 0 10px;font-weight:600;">No cricketers matched your search.</p>
+        <button id="reset-filters-btn" type="button" class="btn btn-sm">Reset Filters</button>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Records at a Glance</h2>
+            <p class="section-sub">Switch metrics to compare all eight cricketers across international formats.</p>
+          </div>
+          <div id="metric-tabs" class="chips">
+            <button type="button" class="chip active" data-metric="totalRuns">Intl. Runs</button>
+            <button type="button" class="chip" data-metric="totalHundreds">Intl. Centuries</button>
+            <button type="button" class="chip" data-metric="odiAvg">ODI Batting Avg</button>
+            <button type="button" class="chip" data-metric="totalWickets">Intl. Wickets</button>
+          </div>
+        </div>
+        <p id="chart-caption" class="chart-caption"></p>
+        <div id="chart-list" class="chart-list"></div>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <div class="section-head">
+        <div>
+          <h2>Golden Moments Timeline (1971–2026)</h2>
+          <p class="section-sub">Key milestones connecting all eight legends across more than five decades of Indian cricket.</p>
+        </div>
+      </div>
+      <div id="timeline-list" class="timeline"></div>
+    </section>
+
+    <section id="quiz-section">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Test Your Knowledge Quiz</h2>
+            <p class="section-sub">8 questions—one about each cricketer featured in this project.</p>
+          </div>
+          <div class="quiz-meta">
+            <span id="quiz-progress-label" style="color:var(--muted);">Question 1 of 8</span>
+            <span id="quiz-score-pill" class="score-pill">Score: 0/8</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="quiz-progress-bar" class="progress-fill" style="width:12.5%;"></div>
+        </div>
+        <div id="quiz-body"></div>
+      </div>
+    </section>
+
+    <footer id="sources">
+      <div class="panel footer-grid">
+        <div>
+          <h2 style="font-size:17px;">School Project Details</h2>
+          <dl>
+            <div class="dl-row"><dt>Project Title</dt><dd>8 Iconic Indian Cricketers</dd></div>
+            <div class="dl-row"><dt>Subject</dt><dd>Sports / Physical Education</dd></div>
+            <div class="dl-row"><dt>Prepared By</dt><dd>[Your Name · Class / Section]</dd></div>
+            <div class="dl-row"><dt>Data Cutoff</dt><dd>December 2026</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h2 style="font-size:17px;">References &amp; Note on Accuracy</h2>
+          <p class="section-sub" style="line-height:1.6;">
+            Biographical dates, career matches, runs, centuries, wickets, and awards were cross-checked against public cricket records from Wikipedia, ICC, and BCCI archives as of December 2026. Virat Kohli, Rohit Sharma, and Jasprit Bumrah remain active internationally (Kohli and Rohit in ODIs; Bumrah across all three formats), so their totals continue to rise.
+          </p>
+          <ul class="source-list">
+            <li>Board of Control for Cricket in India (bcci.tv)</li>
+            <li>International Cricket Council (icc-cricket.com)</li>
+            <li>Wikipedia Cricket Career Records</li>
+            <li>Wisden Cricketers’ Almanack Archives</li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-player-name">
+    <div id="modal-panel" class="modal-panel"></div>
+  </div>
+
+  <script>
+    const PLAYERS = [
+      {
+        id: 'gavaskar',
+        name: 'Sunil Gavaskar',
+        fullName: 'Sunil Manohar Gavaskar',
+        nickname: 'The Little Master',
+        badge: '1971',
+        badgeLabel: 'Debut Year',
+        era: '1971–1987',
+        role: 'Opening Batter',
+        status: 'Retired (1987)',
+        born: '10 July 1949',
+        birthplace: 'Mumbai, Maharashtra',
+        style: 'Right-handed batter',
+        categories: ['batter'],
+        color: 'var(--c1)',
+        highlightLabel: 'Test Runs',
+        highlightValue: '10,122',
+        totalRuns: 13214,
+        totalHundreds: 35,
+        odiAvg: 35.13,
+        totalWickets: 2,
+        tagline: 'The first cricketer in Test history to reach 10,000 runs—built on grit and flawless technique without a helmet.',
+        bio: [
+          'Sunil Gavaskar transformed Indian batting in the 1970s and 1980s. Making his Test debut against the mighty West Indies in 1971, he piled up 774 runs in his very first series—a debutant record that still stands more than five decades later.',
+          'Facing the fastest bowlers of his era largely without a helmet, Gavaskar mastered the art of patience, balance, and late shot-making. In 1987, he became the first batter ever to cross 10,000 Test runs and retired with a then-world-record 34 Test centuries.'
+        ],
+        achievements: [
+          'First player in cricket history to score 10,000 Test runs (1987)',
+          'Scored 774 runs in his debut Test series vs West Indies (1971)',
+          'Held the record for most Test centuries (34) until 2005',
+          'Member of India’s victorious 1983 Cricket World Cup squad',
+          'Only batter to score centuries in both innings of a Test thrice (joint record)'
+        ],
+        awards: ['Padma Shri (1977)', 'Padma Bhushan (1980)', 'ICC Hall of Fame (2009)'],
+        stats: [
+          { format: 'Test', mat: 125, runs: '10,122', avg: '51.12', hs: '236*', hunFif: '34 / 45', wkts: '1' },
+          { format: 'ODI', mat: 108, runs: '3,092', avg: '35.13', hs: '103*', hunFif: '1 / 27', wkts: '1' }
+        ],
+        svgType: 'bat'
+      },
+      {
+        id: 'kapil',
+        name: 'Kapil Dev',
+        fullName: 'Kapil Dev Ramlal Nikhanj',
+        nickname: 'The Haryana Hurricane',
+        badge: '1983',
+        badgeLabel: 'World Cup',
+        era: '1978–1994',
+        role: 'All-Rounder & Captain',
+        status: 'Retired (1994)',
+        born: '6 January 1959',
+        birthplace: 'Chandigarh, India',
+        style: 'Right-hand batter · Right-arm fast-medium',
+        categories: ['captain', 'bowling'],
+        color: 'var(--c2)',
+        highlightLabel: 'Test Wickets',
+        highlightValue: '434',
+        totalRuns: 9031,
+        totalHundreds: 9,
+        odiAvg: 23.79,
+        totalWickets: 687,
+        tagline: 'Captain of India’s historic 1983 World Cup triumph and the only Test player with 5,000+ runs and 400+ wickets.',
+        bio: [
+          'Born in Chandigarh, Kapil Dev brought athletic pace bowling and fearless strokeplay to Indian cricket. In June 1983, at just 24 years old, he captained an underdog Indian side to victory over the two-time champions West Indies at Lord’s—a moment that sparked cricket’s massive popularity across India.',
+          'During that tournament, he smashed an unforgettable 175* against Zimbabwe to rescue India from 17/5 and took a legendary running catch in the final to dismiss Viv Richards. He retired in 1994 as Test cricket’s leading wicket-taker with 434 wickets.'
+        ],
+        achievements: [
+          'Youngest captain to win the Cricket World Cup (age 24, in 1983)',
+          'Only cricketer in Test history with 5,000+ runs and 400+ wickets',
+          'Scored 175* off 138 balls vs Zimbabwe—India’s first ODI century (1983)',
+          'First bowler to take 200 ODI wickets (finished with 253)',
+          'Named Wisden Indian Cricketer of the Century (2002)'
+        ],
+        awards: ['Padma Shri (1982)', 'Padma Bhushan (1991)', 'ICC Hall of Fame (2010)'],
+        stats: [
+          { format: 'Test', mat: 131, runs: '5,248', avg: '31.05', hs: '163', hunFif: '8 / 27', wkts: '434' },
+          { format: 'ODI', mat: 225, runs: '3,783', avg: '23.79', hs: '175*', hunFif: '1 / 14', wkts: '253' }
+        ],
+        svgType: 'trophy'
+      },
+      {
+        id: 'tendulkar',
+        name: 'Sachin Tendulkar',
+        fullName: 'Sachin Ramesh Tendulkar',
+        nickname: 'Master Blaster',
+        badge: '#10',
+        badgeLabel: 'Retired Jersey',
+        era: '1989–2013',
+        role: 'Top-Order Batter',
+        status: 'Retired (2013)',
+        born: '24 April 1973',
+        birthplace: 'Mumbai, Maharashtra',
+        style: 'Right-hand batter · Right-arm leg/off break',
+        categories: ['batter'],
+        color: 'var(--c3)',
+        highlightLabel: 'Intl. Centuries',
+        highlightValue: '100',
+        totalRuns: 34357,
+        totalHundreds: 100,
+        odiAvg: 44.83,
+        totalWickets: 201,
+        tagline: 'Highest run-scorer in international cricket history with 34,357 runs and the only player to score 100 centuries.',
+        bio: [
+          'Making his Test debut at age 16 in 1989, Sachin Tendulkar carried the hopes of a billion fans for 24 remarkable years. Known for textbook balance, crisp straight drives, and composure against every type of bowling, he became the gold standard for consistency across Tests and ODIs.',
+          'His career reached its emotional peak in 2011 when India lifted the Cricket World Cup in his home city of Mumbai. After retiring in November 2013 following his 200th Test, he became the first sportsperson awarded the Bharat Ratna, India’s highest civilian honour.'
+        ],
+        achievements: [
+          'Only cricketer in history with 100 international centuries (51 Test, 49 ODI)',
+          'All-time highest run-scorer in Tests (15,921) and ODIs (18,426)',
+          'First male cricketer to score an ODI double century (200* vs SA, 2010)',
+          'Played a record 200 Test matches across a 24-year international career',
+          'Won the 2011 ICC Cricket World Cup with India in Mumbai'
+        ],
+        awards: ['Khel Ratna (1997)', 'Padma Vibhushan (2008)', 'Bharat Ratna (2014)', 'ICC Hall of Fame (2019)'],
+        stats: [
+          { format: 'Test', mat: 200, runs: '15,921', avg: '53.78', hs: '248*', hunFif: '51 / 68', wkts: '46' },
+          { format: 'ODI', mat: 463, runs: '18,426', avg: '44.83', hs: '200*', hunFif: '49 / 96', wkts: '154' },
+          { format: 'T20I', mat: 1, runs: '10', avg: '10.00', hs: '10', hunFif: '0 / 0', wkts: '1' }
+        ],
+        svgType: 'bat'
+      },
+      {
+        id: 'mithali',
+        name: 'Mithali Raj',
+        fullName: 'Mithali Dorai Raj',
+        nickname: 'Lady Tendulkar',
+        badge: '#03',
+        badgeLabel: 'ODI Shirt',
+        era: '1999–2022',
+        role: 'Batter & Captain',
+        status: 'Retired (2022)',
+        born: '3 December 1982',
+        birthplace: 'Jodhpur, Rajasthan',
+        style: 'Right-hand batter · Right-arm leg break',
+        categories: ['batter', 'womens'],
+        color: 'var(--c4)',
+        highlightLabel: 'WODI Runs',
+        highlightValue: '7,805',
+        totalRuns: 10868,
+        totalHundreds: 8,
+        odiAvg: 50.68,
+        totalWickets: 8,
+        tagline: 'All-time highest run-scorer in women’s international cricket, inspiring generations of young women across India.',
+        bio: [
+          'Born in Jodhpur and raised in Hyderabad, Mithali Raj made her ODI debut in 1999 at just 16—scoring an unbeaten 114 on debut against Ireland. Over a landmark 23-year career, she became the pillar of Indian women’s cricket through grace, timing, and relentless consistency.',
+          'She led India to two ODI World Cup finals (2005 and 2017) and became the first woman to complete 20 years in international cricket, play 200 ODIs, and cross 7,000 WODI runs. Her leadership helped pave the way for the historic rise of women’s cricket in India.'
+        ],
+        achievements: [
+          'All-time highest run-scorer in Women’s ODIs (7,805 runs at 50.68)',
+          'Scored a world-record 7 consecutive half-centuries in WODIs (2017)',
+          'First woman to play 200 ODIs and complete 20 years in intl. cricket',
+          'Captained India to two World Cup finals (2005 & 2017)',
+          'First Indian player (male or female) to reach 2,000 T20I runs (2018)'
+        ],
+        awards: ['Arjuna Award (2003)', 'Padma Shri (2015)', 'Major Dhyan Chand Khel Ratna (2021)'],
+        stats: [
+          { format: 'WTest', mat: 12, runs: '699', avg: '43.68', hs: '214', hunFif: '1 / 4', wkts: '0' },
+          { format: 'WODI', mat: 232, runs: '7,805', avg: '50.68', hs: '125*', hunFif: '7 / 64', wkts: '8' },
+          { format: 'WT20I', mat: 89, runs: '2,364', avg: '37.52', hs: '97*', hunFif: '0 / 17', wkts: '0' }
+        ],
+        svgType: 'star'
+      },
+      {
+        id: 'dhoni',
+        name: 'MS Dhoni',
+        fullName: 'Mahendra Singh Dhoni',
+        nickname: 'Captain Cool',
+        badge: '#07',
+        badgeLabel: 'Iconic Jersey',
+        era: '2004–2019',
+        role: 'Wicketkeeper-Batter & Captain',
+        status: 'Retired (Intl. 2019 · IPL 2026)',
+        born: '7 July 1981',
+        birthplace: 'Ranchi, Jharkhand',
+        style: 'Right-hand batter · Wicketkeeper',
+        categories: ['captain'],
+        color: 'var(--c5)',
+        highlightLabel: 'ICC Trophies',
+        highlightValue: '3 / 3',
+        totalRuns: 17266,
+        totalHundreds: 16,
+        odiAvg: 50.57,
+        totalWickets: 1,
+        tagline: 'The only captain in cricket history to win all three major ICC white-ball trophies: T20 WC, ODI WC, and Champions Trophy.',
+        bio: [
+          'Rising from Ranchi in Jharkhand—a town rarely seen on India’s cricketing map before him—MS Dhoni reshaped modern leadership. Calm under immense pressure, he became famous for lightning-fast stumpings, tactical gambles, and finishing impossible run chases.',
+          'His unbeaten 91* sealed the 2011 Cricket World Cup final with a soaring six at Wankhede Stadium. He also guided India to the inaugural 2007 T20 World Cup and 2013 Champions Trophy, plus five IPL titles with Chennai Super Kings before retiring from the IPL in 2026.'
+        ],
+        achievements: [
+          'Only captain to win T20 WC (2007), ODI WC (2011) & Champions Trophy (2013)',
+          'Scored 10,773 ODI runs at an average of 50.57 despite batting lower down',
+          'World-record 195 international stumpings (38 Test, 123 ODI, 34 T20I)',
+          'Most successful Indian men’s ODI captain (110 wins)',
+          'Led Chennai Super Kings to a joint-record 5 IPL titles'
+        ],
+        awards: ['Khel Ratna (2008)', 'Padma Bhushan (2018)', 'ICC Hall of Fame (2025)'],
+        stats: [
+          { format: 'Test', mat: 90, runs: '4,876', avg: '38.09', hs: '224', hunFif: '6 / 33', wkts: '0' },
+          { format: 'ODI', mat: 350, runs: '10,773', avg: '50.57', hs: '183*', hunFif: '10 / 73', wkts: '1' },
+          { format: 'T20I', mat: 98, runs: '1,617', avg: '37.60', hs: '56', hunFif: '0 / 2', wkts: '0' }
+        ],
+        svgType: 'stumps'
+      },
+      {
+        id: 'rohit',
+        name: 'Rohit Sharma',
+        fullName: 'Rohit Gurunath Sharma',
+        nickname: 'Hitman',
+        badge: '#45',
+        badgeLabel: 'ODI Jersey',
+        era: '2007–Present',
+        role: 'Opening Batter & Captain',
+        status: 'Active in ODIs (Ret. T20I 2024, Test 2025)',
+        born: '30 April 1987',
+        birthplace: 'Nagpur, Maharashtra',
+        style: 'Right-hand batter · Right-arm off break',
+        categories: ['batter', 'captain'],
+        color: 'var(--c6)',
+        highlightLabel: 'Highest ODI Score',
+        highlightValue: '264',
+        totalRuns: 21002,
+        totalHundreds: 54,
+        odiAvg: 49.28,
+        totalWickets: 12,
+        tagline: 'Owner of the highest-ever ODI score (264), three ODI double centuries, and two ICC trophies won as India’s captain.',
+        bio: [
+          'Blessed with effortless timing and extraordinary pull shots, Rohit Sharma transformed his career when promoted to open the batting in 2013. His 264 off 173 balls against Sri Lanka at Eden Gardens remains the highest individual score in ODI history, alongside a record three ODI double centuries.',
+          'As captain, Rohit led India to the 2024 ICC T20 World Cup title (retiring from T20Is immediately afterward) and the 2025 ICC Champions Trophy. After stepping away from Test cricket in May 2025, he continued to anchor India’s ODI batting into late 2026 and received the Padma Shri in June 2026.'
+        ],
+        achievements: [
+          'Highest individual ODI score ever: 264 vs Sri Lanka (2014)',
+          'Only batter with 3 double centuries in ODIs (209, 264, 208*)',
+          'Record 5 centuries in a single ODI World Cup (2019) & 7 overall',
+          'Captained India to 2024 T20 World Cup & 2025 Champions Trophy titles',
+          'Broke the world record for most sixes in ODI cricket (Nov 2025)'
+        ],
+        awards: ['Arjuna Award (2015)', 'Khel Ratna (2020)', 'Padma Shri (2026)'],
+        stats: [
+          { format: 'Test', mat: 67, runs: '4,301', avg: '40.57', hs: '212', hunFif: '12 / 18', wkts: '2' },
+          { format: 'ODI', mat: 299, runs: '12,470', avg: '49.28', hs: '264', hunFif: '37 / 63', wkts: '9' },
+          { format: 'T20I', mat: 159, runs: '4,231', avg: '32.05', hs: '121*', hunFif: '5 / 32', wkts: '1' }
+        ],
+        svgType: 'bat'
+      },
+      {
+        id: 'kohli',
+        name: 'Virat Kohli',
+        fullName: 'Virat Kohli',
+        nickname: 'King Kohli',
+        badge: '#18',
+        badgeLabel: 'ODI Jersey',
+        era: '2008–Present',
+        role: 'Top-Order Batter',
+        status: 'Active in ODIs (Ret. T20I 2024, Test 2025)',
+        born: '5 November 1988',
+        birthplace: 'Delhi, India',
+        style: 'Right-hand batter · Right-arm medium',
+        categories: ['batter'],
+        color: 'var(--c1)',
+        highlightLabel: 'ODI Centuries',
+        highlightValue: '57',
+        totalRuns: 28867,
+        totalHundreds: 88,
+        odiAvg: 58.74,
+        totalWickets: 9,
+        tagline: 'The modern master of run chases with a world-record 57 ODI centuries and 88 international hundreds overall.',
+        bio: [
+          'After captaining India to victory at the 2008 U-19 World Cup, Virat Kohli brought unmatched intensity, athleticism, and fitness standards to Indian cricket. Widely regarded as the finest chaser in limited-overs history, he dominates high-pressure matches with crisp cover drives and relentless running between the wickets.',
+          'He won the 2011 ODI World Cup, 2013 & 2025 Champions Trophies, and 2024 T20 World Cup (named Player of the Match in the final with 76 off 59 balls). Having retired from T20Is in June 2024 and Tests in May 2025, Kohli remains active in ODIs with 57 ODI hundreds and 88 total international centuries as of December 2026.'
+        ],
+        achievements: [
+          'All-time world record for most ODI centuries (57 as of Dec 2026)',
+          'Second-most international centuries in history (88 overall)',
+          'Fastest batter to reach 14,000 ODI runs (2025 Champions Trophy)',
+          'Player of the Match in the 2024 T20 World Cup Final (76 vs SA)',
+          'First player to sweep ICC Cricketer, Test & ODI Player of the Year (2018)'
+        ],
+        awards: ['Arjuna Award (2013)', 'Padma Shri (2017)', 'Khel Ratna (2018)'],
+        stats: [
+          { format: 'Test', mat: 123, runs: '9,230', avg: '46.85', hs: '254*', hunFif: '30 / 31', wkts: '0' },
+          { format: 'ODI', mat: 325, runs: '15,449', avg: '58.74', hs: '183', hunFif: '57 / 80', wkts: '5' },
+          { format: 'T20I', mat: 125, runs: '4,188', avg: '48.69', hs: '122*', hunFif: '1 / 38', wkts: '4' }
+        ],
+        svgType: 'bat'
+      },
+      {
+        id: 'bumrah',
+        name: 'Jasprit Bumrah',
+        fullName: 'Jasprit Jasbir Singh Bumrah',
+        nickname: 'Boom Boom',
+        badge: '#93',
+        badgeLabel: 'Active Jersey',
+        era: '2016–Present',
+        role: 'Fast Bowler',
+        status: 'Active in All Formats',
+        born: '6 December 1993',
+        birthplace: 'Ahmedabad, Gujarat',
+        style: 'Right-hand batter · Right-arm fast',
+        categories: ['bowling'],
+        color: 'var(--c2)',
+        highlightLabel: 'Intl. Wickets',
+        highlightValue: '523',
+        totalRuns: 482,
+        totalHundreds: 0,
+        odiAvg: 8.53,
+        totalWickets: 523,
+        tagline: 'India’s generational fast-bowling icon—unorthodox, lethal, and the first bowler ranked ICC No. 1 across all formats.',
+        bio: [
+          'Raised in Ahmedabad after losing his father at age five, Jasprit Bumrah turned an unusual short-run-up, slingy bowling action into cricket’s most difficult puzzle. Armed with searing yorkers, sharp seam movement, and deceptive slower balls, he dominates everywhere from spinning Indian pitches to bouncy tracks in Australia and England.',
+          'Bumrah played a defining role in India’s white-ball golden era—winning Player of the Tournament at the 2024 T20 World Cup and Player of the Match (4/15) in the 2026 T20 World Cup final against New Zealand in Ahmedabad. He also took 32 wickets in the 2024–25 Border-Gavaskar Trophy, the most by an Indian bowler in an overseas Test series.'
+        ],
+        achievements: [
+          'First bowler ever ranked No. 1 in ICC rankings across Test, ODI & T20I',
+          'Fastest Indian pacer to 200 Test wickets (44 matches)',
+          'Player of the Tournament (2024 T20 WC) & Final PotM (2026 T20 WC, 4/15)',
+          '32 wickets in 2024–25 Border-Gavaskar Trophy (Indian overseas Test record)',
+          'Crossed 500 international wickets across formats in 2026'
+        ],
+        awards: ['ICC Cricketer of the Year (2024)', 'ICC Test Cricketer of the Year (2024)', 'Wisden Cricketer of the Year (2022)'],
+        stats: [
+          { format: 'Test', mat: 54, runs: '359', avg: '6.77', hs: '34*', hunFif: '—', wkts: '241 (avg 20.17)' },
+          { format: 'ODI', mat: 94, runs: '111', avg: '8.53', hs: '20*', hunFif: '—', wkts: '156 (avg 23.93)' },
+          { format: 'T20I', mat: 100, runs: '12', avg: '2.00', hs: '7', hunFif: '—', wkts: '126 (avg 18.21)' }
+        ],
+        svgType: 'ball'
+      }
+    ];
+
+    const TIMELINE = [
+      { year: '1971', title: 'Gavaskar’s Historic Debut', desc: 'Sunil Gavaskar scores 774 runs in his debut Test series in the West Indies—helping India win their first Test series there.' },
+      { year: '1983', title: 'First World Cup Triumph', desc: 'Kapil Dev leads underdog India past West Indies at Lord’s to lift the 1983 Cricket World Cup, inspiring a nation.' },
+      { year: '1987', title: 'First to 10,000 Test Runs', desc: 'Sunil Gavaskar becomes the first batter in Test history to cross the 10,000-run barrier.' },
+      { year: '1989', title: 'A Teenage Prodigy Arrives', desc: 'Sixteen-year-old Sachin Tendulkar makes his international debut, launching a record-breaking 24-year career.' },
+      { year: '1999', title: 'Mithali Raj Debuts with 114*', desc: 'Mithali Raj marks her WODI debut with an unbeaten century, beginning the most prolific career in women’s international cricket.' },
+      { year: '2007–13', title: 'MS Dhoni’s ICC Treble', desc: 'Dhoni captains India to the 2007 T20 World Cup, the 2011 ODI World Cup (with Tendulkar and Kohli), and the 2013 Champions Trophy.' },
+      { year: '2014', title: 'Bharat Ratna & Rohit’s 264', desc: 'Tendulkar receives the Bharat Ratna; months later, Rohit Sharma smashes a world-record 264 in an ODI against Sri Lanka.' },
+      { year: '2017–21', title: 'Mithali’s World Records', desc: 'Mithali Raj hits 7 consecutive WODI fifties (2017) and passes 10,273 runs to top women’s international cricket (2021).' },
+      { year: '2024–26', title: 'Global Dominance Continues', desc: 'Rohit leads India to the 2024 T20 WC & 2025 Champions Trophy; Bumrah stars in the 2026 T20 WC final; Kohli reaches 57 ODI hundreds.' }
+    ];
+
+    const QUIZ = [
+      { q: 'Which cricketer was the first player in history to score 10,000 Test runs?', options: ['Sachin Tendulkar', 'Sunil Gavaskar', 'Virat Kohli', 'Kapil Dev'], answer: 1, explanation: 'Sunil Gavaskar crossed 10,000 Test runs in March 1987 against Pakistan in Ahmedabad.' },
+      { q: 'At what age did Kapil Dev captain India to the 1983 Cricket World Cup title?', options: ['21 years', '24 years', '28 years', '31 years'], answer: 1, explanation: 'Kapil Dev was 24 years old—making him the youngest captain ever to lift the Cricket World Cup.' },
+      { q: 'How many international centuries did Sachin Tendulkar score during his career?', options: ['88', '92', '100', '104'], answer: 2, explanation: 'Sachin Tendulkar scored 51 Test and 49 ODI centuries—100 in total—and remains the only cricketer to achieve it.' },
+      { q: 'Which player is the all-time leading run-scorer in Women’s ODI history with 7,805 runs?', options: ['Mithali Raj', 'Smriti Mandhana', 'Harmanpreet Kaur', 'Jhulan Goswami'], answer: 0, explanation: 'Mithali Raj scored 7,805 runs in 232 WODIs at an average of 50.68, including 7 consecutive fifties in 2017.' },
+      { q: 'Which unique captaincy record belongs to MS Dhoni?', options: ['Most Test double centuries', 'Only captain to win all 3 major ICC white-ball trophies', 'Fastest 100 wickets in ODIs', 'Three ODI double centuries'], answer: 1, explanation: 'MS Dhoni won the 2007 T20 World Cup, 2011 ODI World Cup, and 2013 Champions Trophy as captain.' },
+      { q: 'What is Rohit Sharma’s world-record highest individual score in an ODI match?', options: ['200*', '219', '237*', '264'], answer: 3, explanation: 'Rohit Sharma hit 264 off 173 balls against Sri Lanka at Eden Gardens in November 2014.' },
+      { q: 'How many ODI centuries has Virat Kohli scored as of December 2026?', options: ['49', '52', '57', '61'], answer: 2, explanation: 'Virat Kohli holds the world record with 57 ODI centuries (and 88 international centuries overall).' },
+      { q: 'In which match was Jasprit Bumrah named Player of the Match with bowling figures of 4/15?', options: ['2026 T20 World Cup Final', '2011 ODI World Cup Final', '2013 Champions Trophy Final', '1983 World Cup Final'], answer: 0, explanation: 'Bumrah took 4/15 in the 2026 ICC Men’s T20 World Cup final against New Zealand in Ahmedabad.' }
+    ];
+
+    function roleIcon(type) {
+      if (type === 'ball') return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 5.2c2.2 2.4 2.2 11.2 0 13.6"/><path d="M15.5 5.2c-2.2 2.4-2.2 11.2 0 13.6"/></svg>`;
+      if (type === 'trophy') return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>`;
+      if (type === 'stumps') return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 20V6M12 20V6M17 20V6M6 6h5M13 6h5"/></svg>`;
+      if (type === 'star') return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 16.9 6.6 19.8l1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>`;
+      return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 4l-3 3-8.5 8.5L5 18l1 1 2.5-2.5L17 8l3-3-1-1Z"/><path d="M6.5 17.5L4 20"/></svg>`;
+    }
+
+    let currentFilter = 'all';
+    let currentSearch = '';
+
+    function getFilteredPlayers() {
+      const q = currentSearch.trim().toLowerCase();
+      return PLAYERS.filter(p => {
+        const matchCat = currentFilter === 'all' || p.categories.includes(currentFilter);
+        if (!matchCat) return false;
+        if (!q) return true;
+        return [p.name, p.nickname, p.role, p.birthplace, p.tagline, p.era].join(' ').toLowerCase().includes(q);
+      });
+    }
+
+    function renderPlayers() {
+      const grid = document.getElementById('players-grid');
+      const empty = document.getElementById('empty-state');
+      const list = getFilteredPlayers();
+      document.getElementById('player-count').textContent = `Showing ${list.length} of ${PLAYERS.length} players`;
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.add('visible');
+        return;
+      }
+      empty.classList.remove('visible');
+
+      grid.innerHTML = list.map(p => {
+        const idx = PLAYERS.findIndex(x => x.id === p.id);
+        return `
+          <article class="player-card">
+            <div class="card-banner" style="background: linear-gradient(135deg, color-mix(in srgb, ${p.color} 13%, var(--surface)), var(--surface));">
+              <div>
+                <div class="card-era">${p.era}</div>
+                <div class="card-badge" style="color:${p.color};">${p.badge}</div>
+              </div>
+              <div class="card-icon" style="color:${p.color};">${roleIcon(p.svgType)}</div>
+            </div>
+            <div class="card-body">
+              <div>
+                <h3 class="card-name">${p.name}</h3>
+                <p class="card-meta">“${p.nickname}” · ${p.role}</p>
+              </div>
+              <p class="card-tagline">${p.tagline}</p>
+              <div class="card-foot">
+                <div>
+                  <div class="stat-label">${p.highlightLabel}</div>
+                  <div class="stat-value">${p.highlightValue}</div>
+                </div>
+                <button type="button" class="btn btn-sm" data-open-player="${idx}">Read Bio →</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-open-player]').forEach(btn => {
+        btn.addEventListener('click', () => openModal(Number(btn.dataset.openPlayer)));
+      });
+    }
+
+    const overlay = document.getElementById('modal-overlay');
+    const modalPanel = document.getElementById('modal-panel');
+
+    function openModal(index) {
+      const p = PLAYERS[index];
+      const prevIdx = (index - 1 + PLAYERS.length) % PLAYERS.length;
+      const nextIdx = (index + 1) % PLAYERS.length;
+
+      modalPanel.innerHTML = `
+        <div class="modal-head" style="background: linear-gradient(135deg, color-mix(in srgb, ${p.color} 15%, var(--surface)), var(--surface));">
+          <div>
+            <div class="pill-row" style="margin-bottom:6px;">
+              <span class="pill" style="color:${p.color};">${p.badge} · ${p.badgeLabel}</span>
+              <span>${p.era}</span>
+              <span>· ${p.status}</span>
+            </div>
+            <h2 id="modal-player-name" style="margin:0;font-size:26px;">${p.name}</h2>
+            <p class="section-sub">${p.fullName} · “${p.nickname}” · ${p.role}</p>
+          </div>
+          <button id="modal-close-btn" type="button" class="btn btn-sm" aria-label="Close biography">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="facts-grid">
+            <div class="fact-box"><span>Born</span><strong>${p.born}</strong></div>
+            <div class="fact-box"><span>Birthplace</span><strong>${p.birthplace}</strong></div>
+            <div class="fact-box"><span>Playing Style</span><strong>${p.style}</strong></div>
+          </div>
+          <div>
+            <h3 class="subhead">Biography</h3>
+            ${p.bio.map(para => `<p style="margin:0 0 10px;font-size:14px;line-height:1.65;">${para}</p>`).join('')}
+          </div>
+          <div>
+            <h3 class="subhead">International Career Statistics</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Format</th><th>Mat</th><th>Runs</th><th>Avg</th><th>HS</th><th>100s/50s</th><th>Wkts</th></tr></thead>
+                <tbody>
+                  ${p.stats.map(s => `<tr><td style="font-weight:700;">${s.format}</td><td>${s.mat}</td><td style="font-weight:700;">${s.runs}</td><td>${s.avg}</td><td>${s.hs}</td><td>${s.hunFif}</td><td>${s.wkts}</td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="two-col">
+            <div>
+              <h3 class="subhead">Key Records &amp; Highlights</h3>
+              <ul class="modal-list">${p.achievements.map(a => `<li>${a}</li>`).join('')}</ul>
+            </div>
+            <div>
+              <h3 class="subhead">Major Honours &amp; Awards</h3>
+              <div class="pill-row">${p.awards.map(aw => `<span class="pill">${aw}</span>`).join('')}</div>
+            </div>
+          </div>
+          <div class="modal-nav">
+            <button type="button" id="modal-prev-btn" class="btn btn-sm">← ${PLAYERS[prevIdx].name}</button>
+            <span class="stat-label">${index + 1} / ${PLAYERS.length}</span>
+            <button type="button" id="modal-next-btn" class="btn btn-sm">${PLAYERS[nextIdx].name} →</button>
+          </div>
+        </div>
+      `;
+
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      modalPanel.scrollTop = 0;
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('modal-prev-btn').addEventListener('click', () => openModal(prevIdx));
+      document.getElementById('modal-next-btn').addEventListener('click', () => openModal(nextIdx));
+    }
+
+    function closeModal() {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
+
+    const METRIC_META = {
+      totalRuns: { label: 'Combined international runs across Test, ODI, and T20I formats (men’s & women’s).', fmt: v => v.toLocaleString() },
+      totalHundreds: { label: 'Total international centuries scored across all three formats.', fmt: v => `${v}` },
+      odiAvg: { label: 'Career batting average in One Day Internationals (WODI for Mithali Raj).', fmt: v => v.toFixed(2) },
+      totalWickets: { label: 'Combined international wickets taken across Test, ODI, and T20I formats.', fmt: v => `${v}` }
+    };
+
+    function renderChart(metricKey) {
+      const meta = METRIC_META[metricKey];
+      const sorted = [...PLAYERS].sort((a, b) => b[metricKey] - a[metricKey]);
+      const maxVal = Math.max(...sorted.map(p => p[metricKey]), 1);
+      document.getElementById('chart-caption').textContent = meta.label;
+      document.getElementById('chart-list').innerHTML = sorted.map(p => {
+        const val = p[metricKey];
+        const pct = Math.max((val / maxVal) * 100, val > 0 ? 3 : 0);
+        return `
+          <div class="chart-row">
+            <button type="button" class="chart-name" data-chart-player="${PLAYERS.findIndex(x => x.id === p.id)}">${p.name}</button>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${p.color};"></div></div>
+            <div class="chart-val">${meta.fmt(val)}</div>
+          </div>
+        `;
+      }).join('');
+      document.querySelectorAll('[data-chart-player]').forEach(btn => {
+        btn.addEventListener('click', () => openModal(Number(btn.dataset.chartPlayer)));
+      });
+    }
+
+    function renderTimeline() {
+      document.getElementById('timeline-list').innerHTML = TIMELINE.map((t, i) => `
+        <div class="timeline-item">
+          <span class="timeline-dot" style="background:var(--c${(i % 6) + 1});" aria-hidden="true"></span>
+          <div class="timeline-head">
+            <span class="timeline-year">${t.year}</span>
+            <h3 class="timeline-title">${t.title}</h3>
+          </div>
+          <p class="timeline-desc">${t.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function renderQuiz() {
+      const body = document.getElementById('quiz-body');
+      document.getElementById('quiz-score-pill').textContent = `Score: ${quizScore}/${QUIZ.length}`;
+
+      if (quizIdx >= QUIZ.length) {
+        document.getElementById('quiz-progress-label').textContent = 'Quiz Complete';
+        document.getElementById('quiz-progress-bar').style.width = '100%';
+        const pct = Math.round((quizScore / QUIZ.length) * 100);
+        const remark = pct === 100 ? 'Grand Slam Champion! Perfect knowledge of Indian cricket.'
+          : pct >= 75 ? 'Match Winner! Excellent recall of cricket history.'
+          : pct >= 50 ? 'Solid Innings! You know your Indian legends well.'
+          : 'Good Practice! Read the biography cards above and try again.';
+
+        body.innerHTML = `
+          <div class="quiz-done">
+            <div class="quiz-done-score">${quizScore} / ${QUIZ.length}</div>
+            <p style="margin:8px 0 4px;font-size:16px;font-weight:700;">${remark}</p>
+            <p class="section-sub" style="margin-bottom:16px;">Accuracy: ${pct}%</p>
+            <button id="retake-quiz-btn" type="button" class="btn btn-primary">Retake Quiz</button>
+          </div>
+        `;
+        document.getElementById('retake-quiz-btn').addEventListener('click', () => {
+          quizIdx = 0; quizScore = 0; quizAnswered = false; renderQuiz();
+        });
+        return;
+      }
+
+      const item = QUIZ[quizIdx];
+      document.getElementById('quiz-progress-label').textContent = `Question ${quizIdx + 1} of ${QUIZ.length}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((quizIdx + 1) / QUIZ.length) * 100}%`;
+
+      body.innerHTML = `
+        <h3 class="quiz-q">${item.q}</h3>
+        <div class="quiz-options">
+          ${item.options.map((opt, i) => `<button type="button" class="quiz-opt" data-opt="${i}"><span style="color:var(--muted);margin-right:8px;">${String.fromCharCode(65 + i)}.</span>${opt}</button>`).join('')}
+        </div>
+        <div id="quiz-feedback" class="quiz-feedback" style="display:none;"></div>
+        <div class="quiz-actions">
+          <button id="quiz-next-btn" type="button" class="btn btn-primary" style="display:none;">${quizIdx === QUIZ.length - 1 ? 'View Final Score →' : 'Next Question →'}</button>
+        </div>
+      `;
+
+      body.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (quizAnswered) return;
+          quizAnswered = true;
+          const chosen = Number(btn.dataset.opt);
+          const isCorrect = chosen === item.answer;
+          if (isCorrect) quizScore++;
+          document.getElementById('quiz-score-pill').textContent = `Score: ${quizScore}/${QUIZ.length}`;
+
+          body.querySelectorAll('.quiz-opt').forEach(b => {
+            const idx = Number(b.dataset.opt);
+            b.disabled = true;
+            if (idx === item.answer) {
+              b.style.borderColor = 'var(--success)';
+              b.style.background = 'color-mix(in srgb, var(--success) 14%, var(--surface))';
+            } else if (idx === chosen && !isCorrect) {
+              b.style.borderColor = 'var(--error)';
+              b.style.background = 'color-mix(in srgb, var(--error) 14%, var(--surface))';
+            }
+          });
+
+          const fb = document.getElementById('quiz-feedback');
+          fb.style.display = 'block';
+          fb.style.borderColor = isCorrect ? 'var(--success)' : 'var(--error)';
+          fb.style.background = isCorrect ? 'color-mix(in srgb, var(--success) 10%, var(--surface))' : 'color-mix(in srgb, var(--error) 10%, var(--surface))';
+          fb.innerHTML = `<strong>${isCorrect ? 'Correct!' : 'Not quite.'}</strong> ${item.explanation}`;
+
+          const nextBtn = document.getElementById('quiz-next-btn');
+          nextBtn.style.display = 'inline-flex';
+          nextBtn.addEventListener('click', () => { quizIdx++; quizAnswered = false; renderQuiz(); });
+        });
+      });
+    }
+
+    document.querySelectorAll('#filter-chips .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('#filter-chips .chip').forEach(b => b.classList.toggle('active', b === btn));
+        renderPlayers();
+      });
+    });
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      currentSearch = e.target.value;
+      renderPlayers();
+    });
+
+    document.getElementById('reset-filters-btn').addEventListener('click', () => {
+      currentFilter = 'all';
+      currentSearch = '';
+      document.getElementById('search-input').value = '';
+      document.querySelector('#filter-chips .chip[data-filter="all"]').click();
+    });
+
+    document.querySelectorAll('#metric-tabs .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#metric-tabs .chip').forEach(b => b.classList.toggle('active', b === btn));
+        renderChart(btn.dataset.metric);
+      });
+    });
+
+    document.getElementById('theme-btn').addEventListener('click', () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('theme-btn').textContent = isDark ? 'Dark Mode' : 'Light Mode';
+    });
+
+    document.getElementById('print-btn').addEventListener('click', () => window.print());
+
+    renderPlayers();
+    renderChart('totalRuns');
+    renderTimeline();
+    renderQuiz();
+  </script>
+</body>
+</html>
